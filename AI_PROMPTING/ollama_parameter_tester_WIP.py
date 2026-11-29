@@ -3,7 +3,9 @@ Ollama Parameter Tester
 
 This script runs every prompt, seed, and preset against each configured local
 Ollama model, one model at a time, and writes one text file per model beside the
-script. Responses are separated by a line of 24 equals signs.
+script. Each response includes generation and prompt-processing speeds in
+tokens per second and total duration when Ollama supplies the timing metrics.
+Responses are separated by a line of 24 equals signs.
 Replace any placeholder model names before use.
 """
 
@@ -90,7 +92,33 @@ def generate_response(model, seed, params, system_prompt, prompt):
     data = response.json()
     if not isinstance(data, dict) or not isinstance(data.get("response"), str):
         raise ValueError("Ollama returned an unexpected response format.")
-    return data["response"].strip()
+    return data
+
+
+def format_timing(data):
+    def speed(count_key, duration_key):
+        count = data.get(count_key)
+        duration = data.get(duration_key)
+        if (
+            type(count) is not int
+            or count < 0
+            or type(duration) is not int
+            or duration <= 0
+        ):
+            return "unavailable"
+        return f"{count * 1e9 / duration:.2f} tokens/s"
+
+    total = data.get("total_duration")
+    total_text = (
+        f"{total / 1e9:.2f} s"
+        if type(total) is int and total >= 0
+        else "unavailable"
+    )
+    return (
+        f"Timing: generation {speed('eval_count', 'eval_duration')} | "
+        f"prompt processing {speed('prompt_eval_count', 'prompt_eval_duration')} | "
+        f"total {total_text}"
+    )
 
 
 def unload_model(model):
@@ -129,7 +157,7 @@ def main():
                         for idx, seed in enumerate(SEEDS, start=1):
                             print(f"    [{role}] seed {seed}")
                             try:
-                                result = generate_response(
+                                data = generate_response(
                                     model, seed, params, system_prompt, prompt
                                 )
                             except (
@@ -139,13 +167,17 @@ def main():
                             ) as error:
                                 print(f"    -> Failed: {error}")
                                 result = FAILED_TEXT
+                                timing = "Timing: unavailable (request failed)"
                             else:
+                                result = data["response"].strip()
+                                timing = format_timing(data)
                                 print(f"    -> Response: {result[:10]!r}", flush=True)
                             f.write(
                                 f"Prompt {choice}: {role} | Seed: {seed} "
                                 f"({idx}/{len(SEEDS)})\n"
                             )
                             f.write(f"{result}\n")
+                            f.write(f"{timing}\n")
                             f.write(f"{delimiter}\n")
                             f.flush()
         finally:
