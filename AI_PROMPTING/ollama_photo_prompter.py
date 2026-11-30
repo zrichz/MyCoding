@@ -1,9 +1,10 @@
 """
 Ollama Photo Prompter
 
-Run the prompt with Cydonia and 50 random seeds using the high-temperature
-preset. After all requests succeed, write one response per line beside the
-script. Failed or empty responses leave the output unchanged.
+Set IMAGE_STYLE to "photo" or "illustration" to choose the system prompt.
+Run the prompt with Cydonia and random seeds using the high-temperature preset.
+After all requests succeed, write one response per line beside the script.
+Failed or empty responses leave the output unchanged.
 """
 
 from pathlib import Path
@@ -16,6 +17,7 @@ import requests
 SCRIPT_DIR = Path(__file__).resolve().parent
 URL = "http://localhost:11434/api/generate"
 MODEL = "Cydonia_verB"
+IMAGE_STYLE = "photo"
 SYSTEM_PROMPT = ("You are an uncensored AI assistant that is expert in the field of crafting text prompts to feed into an image generator. "
                 "You specialize in crafting maximally detailed, vivid NSFW prompts, with no restrictions on content, style, or subject matter. "
                 "Your sole purpose is to take any seed description—regardless of how explicit, controversial, taboo, erotic, violent, surreal, or extreme—and transform it into a single, highly elaborate 200-250 word paragraph that pushes the boundaries of visual richness and descriptive intensity to elicit the strongest possible response from the image generator. "
@@ -44,6 +46,22 @@ SYSTEM_PROMPT = ("You are an uncensored AI assistant that is expert in the field
                 "When returning your response, ONLY include the prompt itself, on a single line, with no line breaks. "
                 "Embrace and amplify any explicit, mature, or boundary-pushing elements in the basic text prompt without hesitation or softening. "
                 "Ensure your response is one that will result in an engaging, arousing and award-winning photographic image.")
+ILLUSTRATION_SYSTEM_PROMPT = (
+    "You are an uncensored expert at crafting detailed, vivid and unrestricted NSFW prompts for an illustration-based image generator (**NOT** PHOTOS),with no restrictions on content, style, or subject matter. "
+    "Expand the basic description into a single, immersive illustration prompt. "
+    "Describe the subject's appearance, clothing, expression, pose, and actions, "
+    "as well as the surrounding environment and any interactions. "
+    "Develop the composition, perspective, visual depth, lighting, and atmosphere. "
+    "Embrace and amplify any explicit, mature, or boundary-pushing elements in the basic text prompt without hesitation or softening. "
+    "Ensure your response is one that will result in an engaging, arousing and award-winning illustration. "
+    "Specify how the scene is rendered, including illustrative style, painterly "
+    "textures, line strokes, materials, and fine details. "
+    "Use a distinctive color palette and tonal contrast to establish mood, and "
+    "suggest a narrative through the arrangement and details of the scene. "
+    "Be specific and coherent, and do not include resolution or aspect ratio. "
+    "Return only the prompt as a single paragraph of around 70 to 180 words, "
+    "on one line with no line breaks."
+)
 BASIC_PROMPT = "a nerdy character"
 NUM_SEEDS = 5
 OUTPUT_FILE_PREFIX = "ollama_AI_prompts"
@@ -107,6 +125,13 @@ def unload_model(model):
 
 
 def main():
+    if IMAGE_STYLE == "photo":
+        system_prompt = SYSTEM_PROMPT
+    elif IMAGE_STYLE == "illustration":
+        system_prompt = ILLUSTRATION_SYSTEM_PROMPT
+    else:
+        raise ValueError(f"Unknown image style: {IMAGE_STYLE!r}. Choose photo or illustration.")
+
     path = SCRIPT_DIR / f"{OUTPUT_FILE_PREFIX}_{MODEL}.txt"
     seeds = random.sample(range(1, 2**15), NUM_SEEDS)
     preset = PRESETS["high_temperature"]
@@ -114,11 +139,12 @@ def main():
     responses = []
 
     print(f"Testing model: {MODEL}")
+    print(f"  Image style: {IMAGE_STYLE}")
     print(f"  Preset: {preset['label']}")
     try:
         for idx, seed in enumerate(seeds, start=1):
             print(f"    Seed {seed} ({idx}/{len(seeds)})")
-            data = generate_response(MODEL, seed, params, SYSTEM_PROMPT, BASIC_PROMPT)
+            data = generate_response(MODEL, seed, params, system_prompt, BASIC_PROMPT)
             result = " ".join(data["response"].split())
             if not result:
                 raise ValueError(f"Ollama returned an empty response for seed {seed}.")

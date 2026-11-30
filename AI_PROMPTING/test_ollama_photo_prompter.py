@@ -11,6 +11,37 @@ import ollama_photo_prompter as prompter
 
 
 class PhotoPrompterTests(unittest.TestCase):
+    def test_selected_style_is_sent_to_ollama(self):
+        for style, system_prompt in (
+            ("photo", prompter.SYSTEM_PROMPT),
+            ("illustration", prompter.ILLUSTRATION_SYSTEM_PROMPT),
+        ):
+            with self.subTest(style=style), tempfile.TemporaryDirectory() as directory:
+                with (
+                    patch.object(prompter, "SCRIPT_DIR", Path(directory)),
+                    patch.object(prompter, "IMAGE_STYLE", style),
+                    patch.object(prompter, "NUM_SEEDS", 1),
+                    patch.object(
+                        prompter, "generate_response",
+                        return_value={"response": "generated response"},
+                    ) as generate,
+                    patch.object(prompter, "unload_model"),
+                    contextlib.redirect_stdout(io.StringIO()),
+                ):
+                    prompter.main()
+                self.assertEqual(generate.call_args.args[3], system_prompt)
+
+    def test_unknown_style_fails_before_contacting_ollama(self):
+        with (
+            patch.object(prompter, "IMAGE_STYLE", "unknown"),
+            patch.object(prompter, "generate_response") as generate,
+            patch.object(prompter, "unload_model") as unload,
+            self.assertRaisesRegex(ValueError, "Unknown image style"),
+        ):
+            prompter.main()
+        generate.assert_not_called()
+        unload.assert_not_called()
+
     def test_main_reports_received_responses_without_preview(self):
         stdout = io.StringIO()
         with tempfile.TemporaryDirectory() as directory:
