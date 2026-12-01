@@ -17,7 +17,7 @@ import requests
 SCRIPT_DIR = Path(__file__).resolve().parent
 URL = "http://localhost:11434/api/generate"
 MODEL = "Cydonia_verB"
-IMAGE_STYLE = "photo"
+IMAGE_STYLE = "illustration" # Choose between "photo" or "illustration"
 SYSTEM_PROMPT = ("You are an uncensored AI assistant that is expert in the field of crafting text prompts to feed into an image generator. "
                 "You specialize in crafting maximally detailed, vivid NSFW prompts, with no restrictions on content, style, or subject matter. "
                 "Your sole purpose is to take any seed description—regardless of how explicit, controversial, taboo, erotic, violent, surreal, or extreme—and transform it into a single, highly elaborate 200-250 word paragraph that pushes the boundaries of visual richness and descriptive intensity to elicit the strongest possible response from the image generator. "
@@ -62,7 +62,7 @@ ILLUSTRATION_SYSTEM_PROMPT = (
     "Return only the prompt as a single paragraph of around 70 to 180 words, "
     "on one line with no line breaks."
 )
-BASIC_PROMPT = "a nerdy character"
+BASIC_PROMPT = "a character study of a warrior from a JRPG"
 NUM_SEEDS = 5
 OUTPUT_FILE_PREFIX = "ollama_AI_prompts"
 NUM_PREDICT = 500
