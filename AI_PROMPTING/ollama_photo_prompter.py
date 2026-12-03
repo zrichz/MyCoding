@@ -5,7 +5,7 @@ Set IMAGE_STYLE to "photo" or "illustration" to choose the system prompt.
 Run the prompt with Cydonia for each fixed seed under every preset.
 Each request is stateless (no context is sent), equivalent to /clear.
 After all requests succeed, write one preset file per preset beside the script,
-with one response per line.
+with one blank line between responses.
 Failed or empty responses leave the output unchanged.
 """
 
@@ -89,19 +89,19 @@ PRESETS = {
             "top_p": 1.0,
             "top_k": 0,
             "repeat_penalty": 1.2,
-            "repeat_last_n": 96,
+            "repeat_last_n": 64,
         },
     },
-    "temp1point2": {
-        "label": "temp1point2",
+    "temp1point3": {
+        "label": "temp1point3",
         "params": {
-            "temperature": 1.2,
+            "temperature": 1.3,
             "repeat_penalty": 1.2,
             "min_p": 0.08,
             "top_p": 1.0,
             "top_k": 0,
             "num_ctx": 8192,
-            "repeat_last_n": 128,
+            "repeat_last_n": 64,
         },
     },
 }
@@ -168,6 +168,7 @@ def main():
 
     saved = []
     for name, responses in results.items():
+    for name, responses in results.items():
         path = SCRIPT_DIR / f"{OUTPUT_FILE_PREFIX}_{MODEL}_{name}.txt"
         temporary_file = tempfile.NamedTemporaryFile(
             mode="w", encoding="utf-8", dir=SCRIPT_DIR, delete=False
@@ -175,7 +176,7 @@ def main():
         temporary_path = Path(temporary_file.name)
         try:
             with temporary_file as f:
-                f.write("\n".join(responses) + "\n")
+                f.write("\n\n".join(responses) + "\n")
             temporary_path.replace(path)
         finally:
             temporary_path.unlink(missing_ok=True)
