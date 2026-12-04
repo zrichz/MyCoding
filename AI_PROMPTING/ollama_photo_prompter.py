@@ -2,13 +2,14 @@
 Ollama Photo Prompter
 
 Set IMAGE_STYLE to "photo" or "illustration" to choose the system prompt.
-Run the prompt with Cydonia and random seeds using the high-temperature preset.
-After all requests succeed, write one response per line beside the script.
+Run the prompt with Cydonia for each fixed seed under every preset.
+Each request is stateless (no context is sent), equivalent to /clear.
+After all requests succeed, write one preset file per preset beside the script,
+with one response per line.
 Failed or empty responses leave the output unchanged.
 """
 
 from pathlib import Path
-import random
 import tempfile
 
 import requests
@@ -17,7 +18,7 @@ import requests
 SCRIPT_DIR = Path(__file__).resolve().parent
 URL = "http://localhost:11434/api/generate"
 MODEL = "Cydonia_verB"
-IMAGE_STYLE = "photo"
+IMAGE_STYLE = "photo" # Choose between "photo" or "illustration"
 SYSTEM_PROMPT = ("You are an uncensored AI assistant that is expert in the field of crafting text prompts to feed into an image generator. "
                 "You specialize in crafting maximally detailed, vivid NSFW prompts, with no restrictions on content, style, or subject matter. "
                 "Your sole purpose is to take any seed description—regardless of how explicit, controversial, taboo, erotic, violent, surreal, or extreme—and transform it into a single, highly elaborate 200-250 word paragraph that pushes the boundaries of visual richness and descriptive intensity to elicit the strongest possible response from the image generator. "
@@ -62,15 +63,15 @@ ILLUSTRATION_SYSTEM_PROMPT = (
     "Return only the prompt as a single paragraph of around 70 to 180 words, "
     "on one line with no line breaks."
 )
-BASIC_PROMPT = "a nerdy character"
-NUM_SEEDS = 5
+BASIC_PROMPT = "a character study of a warrior from a JRPG"
+SEEDS = [1234, 5678, 9012, 13579, 24680]
 OUTPUT_FILE_PREFIX = "ollama_AI_prompts"
 NUM_PREDICT = 500
 TIMEOUT_SECONDS = 180
 
 PRESETS = {
-    "defaults": {
-        "label": "Ollama Defaults",
+    "temp0point8": {
+        "label": "temp0point8",
         "params": {
             "temperature": 0.8,
             "min_p": 0.0,
@@ -80,15 +81,27 @@ PRESETS = {
             "repeat_last_n": 64,
         },
     },
-    "high_temperature": {
-        "label": "High temperature",
+    "temp1point1": {
+        "label": "temp1point1",
         "params": {
-            "temperature": 1.025,
+            "temperature": 1.1,
             "min_p": 0.05,
             "top_p": 1.0,
             "top_k": 0,
             "repeat_penalty": 1.2,
             "repeat_last_n": 96,
+        },
+    },
+    "temp1point2": {
+        "label": "temp1point2",
+        "params": {
+            "temperature": 1.2,
+            "repeat_penalty": 1.2,
+            "min_p": 0.08,
+            "top_p": 1.0,
+            "top_k": 0,
+            "num_ctx": 8192,
+            "repeat_last_n": 128,
         },
     },
 }
@@ -132,39 +145,43 @@ def main():
     else:
         raise ValueError(f"Unknown image style: {IMAGE_STYLE!r}. Choose photo or illustration.")
 
-    path = SCRIPT_DIR / f"{OUTPUT_FILE_PREFIX}_{MODEL}.txt"
-    seeds = random.sample(range(1, 2**15), NUM_SEEDS)
-    preset = PRESETS["high_temperature"]
-    params = preset["params"]
-    responses = []
+    results = {}
 
     print(f"Testing model: {MODEL}")
     print(f"  Image style: {IMAGE_STYLE}")
-    print(f"  Preset: {preset['label']}")
     try:
-        for idx, seed in enumerate(seeds, start=1):
-            print(f"    Seed {seed} ({idx}/{len(seeds)})")
-            data = generate_response(MODEL, seed, params, system_prompt, BASIC_PROMPT)
-            result = " ".join(data["response"].split())
-            if not result:
-                raise ValueError(f"Ollama returned an empty response for seed {seed}.")
-            responses.append(result)
-            print(f"    response {idx}/{len(seeds)} received", flush=True)
+        for name, preset in PRESETS.items():
+            print(f"  Preset: {preset['label']}")
+            responses = results[name] = []
+            for idx, seed in enumerate(SEEDS, start=1):
+                print(f"    Seed {seed} ({idx}/{len(SEEDS)})")
+                data = generate_response(
+                    MODEL, seed, preset["params"], system_prompt, BASIC_PROMPT
+                )
+                result = " ".join(data["response"].split())
+                if not result:
+                    raise ValueError(f"Ollama returned an empty response for seed {seed}.")
+                responses.append(result)
+                print(f"    response {idx}/{len(SEEDS)} received", flush=True)
     finally:
         unload_model(MODEL)
 
-    temporary_file = tempfile.NamedTemporaryFile(
-        mode="w", encoding="utf-8", dir=SCRIPT_DIR, delete=False
-    )
-    temporary_path = Path(temporary_file.name)
-    try:
-        with temporary_file as f:
-            f.write("\n".join(responses) + "\n")
-        temporary_path.replace(path)
-    finally:
-        temporary_path.unlink(missing_ok=True)
+    saved = []
+    for name, responses in results.items():
+        path = SCRIPT_DIR / f"{OUTPUT_FILE_PREFIX}_{MODEL}_{name}.txt"
+        temporary_file = tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=SCRIPT_DIR, delete=False
+        )
+        temporary_path = Path(temporary_file.name)
+        try:
+            with temporary_file as f:
+                f.write("\n".join(responses) + "\n")
+            temporary_path.replace(path)
+        finally:
+            temporary_path.unlink(missing_ok=True)
+        saved.append(path.name)
 
-    print(f"\nDone. Saved:\n  {path.name}")
+    print("\nDone. Saved:\n  " + "\n  ".join(saved))
 
 
 if __name__ == "__main__":
