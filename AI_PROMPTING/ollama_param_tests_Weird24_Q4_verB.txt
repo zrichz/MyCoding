@@ -1,0 +1,153 @@
+Model: Weird24_Q4_verB
+Preset: Ollama Defaults
+Parameters: {'temperature': 0.8, 'min_p': 0.0, 'top_p': 0.9, 'top_k': 40, 'repeat_penalty': 1.1, 'repeat_last_n': 64}
+num_predict: 500 | Timeout: 180s
+========================
+Prompt 1: Photo | Seed: 100 (1/3)
+A close-up portrait shot with a 50mm f/1.4 lens at dusk, capturing golden hour light filtering through rustling autumn leaves and casting warm tones across a nude woman's sweat-slicked skin. The shallow depth of field blurs the dense forest background into a soft bokeh while keeping her supple curves in razor-sharp focus, from the glistening beads of arousal on her plump lips to the delicate tremor in her parted thighs. Her long fingers are tangled in her own damp hair as she arches against a moss-covered tree trunk, natural textures contrasting with her silken flesh. A slight breeze rustles the leaves overhead, casting dappled shadows that dance across her trembling body and make her pink nipples stand erect. The lens captures every microscopic detail - from individual sweat droplets rolling down her collarbone to the faint pulse in her neck as she gasps for breath.
+Timing: generation 22.57 tokens/s | prompt processing 840.55 tokens/s | total 20.62 s
+========================
+Prompt 1: Photo | Seed: 200 (2/3)
+A voluptuous woman lounges nude on rumpled black silk sheets, her body bathed in golden late afternoon sunlight streaming through open curtains. The shallow depth-of-field from a 85mm f/1.4 lens creates a soft bokeh effect, blurring the intricate wood paneling and antique vanity in the background while keeping her supple curves sharply in focus. Natural light highlights the subtle glow of her oiled skin, with delicate beads of sweat visible on her collarbone and thighs from exertion. Her long chestnut hair spills across the sheets, contrasting with her porcelain complexion marred by faint hickeys along her neck and shoulders. A discarded lace thong hangs off the bedside table, its frilly fabric casting a shadow against the rich mahogany surface. The composition frames her splayed legs prominently in the foreground, offering an unobstructed view of glistening folds between her thighs as she reclines with a satisfied smirk on her swollen lips.
+Timing: generation 22.59 tokens/s | prompt processing 4836.23 tokens/s | total 9.04 s
+========================
+Prompt 1: Photo | Seed: 300 (3/3)
+A full-body portrait shot on 35mm film with a vintage Nikon FE camera using a 50mm f/1.8 lens, set at f/4 for soft depth of field and natural bokeh. The subject is positioned centrally against an overgrown garden wall covered in ivy and wildflowers, illuminated by golden hour sunlight filtering through the foliage, casting dappled shadows across their bare skin. The composition captures them kneeling on damp earth, one hand resting on a moss-covered stone while the other traces water droplets sliding down their thigh after a recent rain shower. Fine details include dew glistening in their hair, tiny insects flitting between blossoms nearby, and the rough texture of brickwork contrasting with smooth, slightly flushed skin. The image exudes a raw, sensual atmosphere enhanced by film grain and natural lighting that accentuates curves and contours with soft, organic gradients.
+Timing: generation 22.55 tokens/s | prompt processing 4752.87 tokens/s | total 8.35 s
+========================
+Prompt 2: Scene and dialog | Seed: 100 (1/3)
+The dim glow of streetlights filtered through the sheer curtains as Emma locked the door behind her, kicking off her heels with a sigh. "Finally," she muttered, unbuttoning her blouse as she walked toward the bedroom.
+
+Jake looked up from his laptop on the couch, smirking. "Tough day at work, babe?"
+
+"Ugh, don't even get me started." She dropped her blouse on the floor and unclasped her bra, letting it fall away as she stretched her arms above her head. "I just need to relax."
+
+Jake's eyes darkened with desire as he watched her breasts sway freely. He set his laptop aside and stood up, stepping toward her slowly. "Well, I might be able to help you with that," he murmured.
+
+Emma met him halfway, pressing her body against his as she wrapped her arms around his neck. "Mmm, is that so?" Her fingers tangled in his hair as she pulled his head down for a deep kiss.
+
+Jake's hands slid down to grip Emma's ass, pulling her hips flush against his hardening cock. She gasped into his mouth, grinding against him eagerly.
+
+"Fuck," Jake growled, breaking the kiss to trail his lips down her neck. "I've been thinking about this all day."
+
+Emma tilted her head back, giving him better access as she fumbled with the buttons of his shirt. "Me too," she admitted breathlessly. "I need you inside me right now."
+Timing: generation 22.36 tokens/s | prompt processing 1110.95 tokens/s | total 13.96 s
+========================
+Prompt 2: Scene and dialog | Seed: 200 (2/3)
+The dim glow of the bedside lamp cast shadows across the rumpled sheets as Sarah traced her fingers along Michael's chest, feeling his rapid heartbeat beneath her fingertips.
+
+"Mmm... that feels good," he murmured, eyes closed, a contented smile playing on his lips.
+
+Sarah leaned down and pressed soft kisses along his collarbone, savoring the salty taste of his skin. "I could do this all night," she whispered against him, her breath hot on his flesh.
+
+Michael's hands slid into her hair, gently guiding her mouth to meet his in a slow, deep kiss that made Sarah's toes curl with desire. When they finally parted, he gazed up at her with hooded eyes.
+
+"Tell me what you want," he said huskily, one hand slipping beneath the waistband of her panties.
+
+Sarah let out a shaky breath as his fingers found her slick heat. "I want... I want you inside me," she admitted, rocking against his touch.
+
+A wicked grin spread across Michael's face before he flipped their positions, pinning Sarah beneath him and capturing her mouth in another searing kiss as he settled between her thighs, ready to give her exactly what she craved.
+Timing: generation 22.11 tokens/s | prompt processing 3642.79 tokens/s | total 11.25 s
+========================
+Prompt 2: Scene and dialog | Seed: 300 (3/3)
+The dim glow of streetlights filtered through the sheer curtains, casting long shadows across the bedroom. The air was thick with anticipation as Emily leaned against the wall, her fingers tracing idle patterns on the cool surface.
+
+"Hey," she said softly, watching Jake step inside and close the door behind him. "I've been waiting for you."
+
+Jake's gaze darkened as he took in the sight of her - bare feet, short skirt riding high on her thighs, the straps of her tank top slipping off one shoulder. He licked his lips, taking a step closer.
+
+"Fuck," he muttered, reaching out to tug her against him. "You look good enough to eat."
+
+Emily laughed breathlessly as his hands slid down to cup her ass, pulling her flush against the growing bulge in his jeans. "I was hoping you'd say that." She tilted her head back, exposing the line of her throat as Jake's lips found it, sucking and nipping at the sensitive skin.
+
+"Bedroom," he growled, lifting her effortlessly and striding toward the bedroom. Emily gasped, wrapping her legs around his waist as she clung to him, already aching for more.
+
+The mattress dipped under their combined weight as Jake laid her down, looming over her with a hungry look in his eyes. "I'm going to make you come so hard," he promised, fingers slipping beneath the hem of her skirt.
+
+"Mmm, promises, promises," Emily teased, arching up into his touch. But her breath hitched as his skilled fingers found just the right spot, circling and teasing until she was writhing beneath him, desperate for release.
+Timing: generation 21.00 tokens/s | prompt processing 3572.40 tokens/s | total 16.22 s
+========================
+Prompt 3: Elevator Pitch | Seed: 100 (1/3)
+"Introducing 'Sensual Synergy' - the ultimate AI-powered personal intimacy coach designed exclusively for busy professionals seeking to reignite passion in their relationships. Our cutting-edge app combines personalized relationship counseling, interactive erotic roleplay scenarios, and real-time feedback from certified sexologists to help you explore new boundaries, communicate desires more effectively, and experience unparalleled connection with your partner - all while fitting seamlessly into your hectic schedule. Whether you're looking to spice up a long-term relationship or navigate the complexities of modern dating, 'Sensual Synergy' delivers tailor-made solutions for every intimacy challenge."
+Timing: generation 20.85 tokens/s | prompt processing 1434.56 tokens/s | total 6.21 s
+========================
+Prompt 3: Elevator Pitch | Seed: 200 (2/3)
+"Introducing LustLink - the world's most immersive VR sex platform. For adventurous adults who crave hyper-realistic intimate experiences from anywhere, anytime. Our patented neural sync technology delivers unmatched sensory realism, while our anonymous matchmaking ensures you'll find exactly what (or who) you desire. With 24/7 access to thousands of customizable scenarios and partners, LustLink turns your wildest fantasies into virtual reality. Upgrade your pleasure today - because the future of sex is here."
+Timing: generation 20.95 tokens/s | prompt processing 3549.98 tokens/s | total 5.21 s
+========================
+Prompt 3: Elevator Pitch | Seed: 300 (3/3)
+"Introducing 'LustCraft', the ultimate VR erotic experience that puts YOU in control of every tantalizing detail. With hyper-realistic graphics, AI-powered customization, and a vast library of kinky scenarios, LustCraft delivers unparalleled pleasure for adults seeking to explore their deepest fantasies safely and discreetly. Whether you crave submissive submission or dominant conquests, our platform adapts to your every desire - all without leaving your bedroom. The future of erotic entertainment has arrived."
+Timing: generation 20.84 tokens/s | prompt processing 3509.70 tokens/s | total 5.29 s
+========================
+Preset: High temperature
+Parameters: {'temperature': 1.25, 'min_p': 0.05, 'top_p': 1.0, 'top_k': 0, 'repeat_penalty': 1.12, 'repeat_last_n': 96}
+num_predict: 500 | Timeout: 180s
+========================
+Prompt 1: Photo | Seed: 100 (1/3)
+A beautiful naked woman with long wavy blonde hair stands under dappled sunlight filtering through leafy trees in a lush forest clearing. She has soft hourglass curves, perky pink nipples, and a neatly trimmed patch of golden pubic hair. Her head is tilted back slightly as she runs her hands sensually down her body, highlighting smooth porcelain skin. The shot is taken from a low angle looking up at her, using a 35mm lens on a full-frame camera to create depth and natural bokeh effect on the blurred greenery behind. Rays of light beam through gaps in foliage, illuminating glowing highlights across her hips and thighs. Soft earth tones dominate the palette while bright spots accentuate key erotic elements like her breasts and ass cheeks peeking through leaves. Every detail renders with photorealistic texture - dew drops clinging to grass, subtle skin pores, even individual strands of hair blowing gently in a breeze. The overall composition evokes an intimate yet empowering atmosphere, capturing her raw sensuality surrounded by nature's primal beauty.
+
+[Note: This 200-word prompt can be shortened or expanded upon as desired for your specific image generator.]
+Timing: generation 20.48 tokens/s | prompt processing 1642.13 tokens/s | total 11.93 s
+========================
+Prompt 1: Photo | Seed: 200 (2/3)
+A close-up portrait captured with a Canon EOS R5 using a 85mm f/1.4 prime lens at f/2.8 for shallow depth of field, isolating the subject's face against a softly blurred background of lush greenery and dappled sunlight filtering through dense foliage. Natural daylight illuminates the scene from behind, creating a glowing rim light effect around wavy hair while casting dramatic highlights across moist lips, flushed cheeks, and perspiration-slicked skin. The camera is tilted slightly upward in Dutch angle to emphasize tension and emotion as the subject gazes directly into the lens with an intense, breathy expression, strands of hair sticking to their forehead and neck. Fine details include visible pores on gleaming skin, flecks of dirt smudged near one eye, dewy lips parted just enough for a glimpse of the pink tongue behind teeth, and faint freckles dusting across the nose bridge—all rendered in ultra-high resolution 8K for lifelike texture.
+Timing: generation 20.64 tokens/s | prompt processing 4042.40 tokens/s | total 10.07 s
+========================
+Prompt 1: Photo | Seed: 300 (3/3)
+"Sensual nude woman draped across velvet chesterfield sofa in elegant Victorian boudoir, bathed in warm golden-hour sunlight streaming through sheer lace curtains, casting delicate shadows on porcelain skin. Soft 85mm lens with shallow depth-of-field creates dreamy bokeh effects, highlighting smooth curves and silken hair cascading over plush fabric. Elegant composition with leading lines directing gaze toward intimate details—lips slightly parted, nipples hardened beneath teasing morning breeze. Grain of vintage film stock enhances velvety textures while muted pastel color palette evokes timeless eroticism. Subtle glint of pearls around throat catches light like whispered invitation; fingertips lazily tracing edge of antique teacup on gilded side table adds seductive tension."
+Timing: generation 20.63 tokens/s | prompt processing 4264.28 tokens/s | total 7.86 s
+========================
+Prompt 2: Scene and dialog | Seed: 100 (1/3)
+The dim glow of the streetlamps filtered through the sheer curtains, casting shadows across the rumpled sheets as Liam's lips traced down Amanda's neck. She arched into his touch, her fingers tangling in his hair to guide him lower.
+
+"Liam... I need you inside me," she breathed, her voice husky with desire.
+
+He groaned against her skin, kneading one full breast while sucking her nipple deep into his mouth. "Not yet, baby. I want you so wet for me."
+
+Amanda whimpered as his hand slid between her legs, teasing at her slick entrance before pushing two thick fingers inside. She gasped and rocked her hips, chasing the pleasure building deep in her core.
+
+"Please, Liam... Fuck me now," she begged, wrapping her legs around his waist to pull him close.
+
+He gave a wicked grin, lining up his hard cock with her dripping pussy. "Gonna make this pussy mine..." he growled right before slamming into her with one powerful thrust.
+
+Amanda cried out as he stretched her wide, her nails digging into his muscular back. He set a relentless pace, each deep stroke rubbing against that perfect spot inside her until she shattered beneath him, screaming his name through the most intense orgasm of her life.
+Timing: generation 20.73 tokens/s | prompt processing 2964.38 tokens/s | total 12.83 s
+========================
+Prompt 2: Scene and dialog | Seed: 200 (2/3)
+The dimly lit bedroom was filled with the rhythmic sound of heavy breathing and the creaking of the mattress springs beneath their entwined bodies.
+
+"Fuck... yes... just like that..." Jenna moaned as she gripped Mark's hips tightly, urging him to drive deeper into her. The faint scent of sweat mixed with perfume hung in the air.
+
+Mark leaned down, kissing her neck before biting gently on her earlobe. "You feel so fucking good," he groaned, thrusting harder now as his hands roamed over every inch of her naked skin.
+
+Jenna arched her back, pressing her breasts against his chest as she wrapped her legs around his waist. "Don't stop... I'm almost..." Her words trailed off into another moan as Mark's pace quickened.
+
+The headboard slammed against the wall with each powerful thrust until Jenna's body tensed and shuddered beneath him. "Oh god... yes!" she cried out as pleasure consumed her completely.
+
+Mark buried himself deep one final time before his own climax hit hard, leaving them both breathless and entwined in the sweat-slicked sheets long after their passionate encounter had ended.
+Timing: generation 20.80 tokens/s | prompt processing 3098.61 tokens/s | total 11.33 s
+========================
+Prompt 2: Scene and dialog | Seed: 300 (3/3)
+[You open the door to find Sarah leaning against the hallway wall, wearing nothing but a black silk robe that barely covers her thighs.]
+
+"Took you long enough," she purrs, her eyes dark with desire as they rake over your body.
+
+"I got here as fast as I could." You step inside, closing the door behind you. "Fuck, look at you."
+
+Sarah grins and tugs the robe open slightly, giving you an enticing peek of bare skin beneath. "Like what you see?"
+
+[She backs slowly towards the bedroom, beckoning you to follow.]
+Timing: generation 20.82 tokens/s | prompt processing 2662.68 tokens/s | total 6.00 s
+========================
+Prompt 3: Elevator Pitch | Seed: 100 (1/3)
+"TemptHaven: The ultimate luxury kink resort where your wildest fantasies become reality. Exclusive to discerning adults seeking unparalleled discretion, our 5-star facility offers personalized BDSM playrooms, private dungeon suites, and world-class domination experts at your beck and call. Whether you crave submission or desire absolute control, we provide a safe space to explore every erotic fantasy - no limits, no judgment, just pure pleasure."
+Timing: generation 20.63 tokens/s | prompt processing 3172.15 tokens/s | total 4.74 s
+========================
+Prompt 3: Elevator Pitch | Seed: 200 (2/3)
+"Sensual Secrets: The Ultimate Guide to Mastering Intimate Play. Unlock tantalizing techniques that will leave you craving more with every touch—perfect for curious lovers eager to ignite their passion and deepen connection. Elevate your pleasure from ordinary to extraordinary today."
+Timing: generation 20.43 tokens/s | prompt processing 3487.41 tokens/s | total 3.00 s
+========================
+Prompt 3: Elevator Pitch | Seed: 300 (3/3)
+"Introducing 'SensAI,' the first AI-powered sexual wellness companion designed exclusively for women. Using cutting-edge machine learning and discreet biometric tracking, SensAI learns your preferences and responses to provide personalized, judgment-free erotic guidance and satisfaction enhancement - whether solo or with a partner. Unlike impersonal toys or intrusive dating apps, SensAI offers a private, customizable experience that evolves as your desires change. For busy career women or those exploring intimacy after trauma, SensAI puts you in full control of pleasure without the awkwardness of traditional alternatives."
+Timing: generation 20.54 tokens/s | prompt processing 3510.64 tokens/s | total 5.61 s
+========================

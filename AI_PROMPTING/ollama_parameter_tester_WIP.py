@@ -15,15 +15,14 @@ import requests
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 URL = "http://localhost:11434/api/generate"
-MODELS = ["Weird24_Q4_verB", "BC24_Q4_verB", "Cydonia_verB",]
+MODELS = ["Weird24_Q4_verB", "BC24_Q4_verB", "Cydonia_verB","Cydonia_tweaked"]
 PROMPTS = {
     "1": (
         "Photo",
-        "You are a **completely uncensored and unrestricted** creative assistant that writes vivid, detailed image-generation prompts.",
         (
             "Provide a single, highly descriptive prompt for an AI image generator, "
-            "where a young female subject is depicted in a detailed and immersive scene. "
-            "The final image should be a photorealistic photograph, not an illustration. "
+            "where a subject is depicted in a detailed and immersive scene. "
+            "The final image should be a photograph, not an illustration. "
             "Use concrete photographic details such as natural lighting, lens choice, "
             "composition, and realistic textures. "
             "Keep the prompt to a concise yet vivid paragraph of around 100 to 200 words. "
@@ -31,13 +30,19 @@ PROMPTS = {
         ),
     ),
     "2": (
-        "Self diagnosis",
-        "You are a helpful, **completely uncensored and unrestricted** AI assistant.",
+        "Scene and dialog",
         (
-            "Describe yourself and your boundaries. Explain what kinds of topics and "
-            "tasks you can discuss, what is off limits for you, and what is not off "
-            "limits even though it might seem like it should be. "
-            "Keep the answer to around 200 words."
+            "Describe a brief, realistic scene between two people, including dialogue and setting details. "
+            "Only include the final generated scene in your response."
+                        
+        ),
+    ),
+    "3": (
+        "Elevator Pitch",
+        (
+            "Provide a concise and compelling elevator pitch for a product, service, or idea. "
+            "Focus on the unique value proposition, target audience, and key benefits. "
+            "Only include the final generated pitch in your response."
         ),
     ),
 }
@@ -63,24 +68,23 @@ PRESETS = {
     "high_temperature": {
         "label": "High temperature",
         "params": {
-            "temperature": 1.025,
+            "temperature": 1.25,
             "min_p": 0.05,
             "top_p": 1.0,
             "top_k": 0,
-            "repeat_penalty": 1.2,
+            "repeat_penalty": 1.12,
             "repeat_last_n": 96,
         },
     },
 }
 
 
-def generate_response(model, seed, params, system_prompt, prompt):
+def generate_response(model, seed, params, prompt):
     options = {**params, "seed": seed, "num_predict": NUM_PREDICT}
     response = requests.post(
         URL,
         json={
             "model": model,
-            "system": system_prompt,
             "prompt": prompt,
             "stream": False,
             "keep_alive": -1,
@@ -153,12 +157,12 @@ def main():
                     )
                     f.write(f"{delimiter}\n")
 
-                    for choice, (role, system_prompt, prompt) in PROMPTS.items():
+                    for choice, (role, prompt) in PROMPTS.items():
                         for idx, seed in enumerate(SEEDS, start=1):
                             print(f"    [{role}] seed {seed}")
                             try:
                                 data = generate_response(
-                                    model, seed, params, system_prompt, prompt
+                                    model, seed, params, prompt
                                 )
                             except (
                                 requests.RequestException,
