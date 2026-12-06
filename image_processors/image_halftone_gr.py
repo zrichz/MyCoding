@@ -1,6 +1,6 @@
 """
 Halftone Pattern Generator (Gradio)
-Convert an image into a classic dot-based halftone pattern
+Convert an image into a classic dot-based halftone pattern (monochrome or black and white)
 """
 
 import gradio as gr
@@ -120,16 +120,14 @@ def generate_halftone(input_image, sample_size, invert, color_mode, angle, contr
             output = dot_halftone_channel(gray, sample_size, invert, angle, contrast)
             output_image = Image.fromarray(output)
 
-        return output_image, "Halftone pattern generated."
+        return output_image, "Halftone generated."
 
     except Exception as e:
         return None, f"Error generating halftone: {e}"
 
 
-with gr.Blocks(theme=gr.themes.Soft(), title="Halftone Pattern Generator") as demo:
-    gr.Markdown("# Halftone Pattern Generator")
-    gr.Markdown("Convert an image into a classic dot-based halftone pattern.")
-
+with gr.Blocks(theme=gr.themes.Soft(), title="Halftone Generator") as demo:
+    
     with gr.Row():
         with gr.Column():
             input_image = gr.Image(label="Input Image", type="pil")
@@ -142,15 +140,15 @@ with gr.Blocks(theme=gr.themes.Soft(), title="Halftone Pattern Generator") as de
                 label="Screen Angle (degrees)"
             )
             contrast = gr.Slider(
-                minimum=0.3, maximum=2.0, value=0.7, step=0.05,
-                label="Contrast / Dot Gain (lower = darker, bigger dots)"
+                minimum=0.25, maximum=2.0, value=1.25, step=0.25,
+                label="Gain (lower = darker, bigger dots)"
             )
             invert = gr.Checkbox(label="Invert (light areas get larger dots)", value=False)
             color_mode = gr.Checkbox(label="Color halftone (CMYK, standard screen angles)", value=False)
-            generate_btn = gr.Button("Generate Halftone", variant="primary")
+            generate_btn = gr.Button("Generate", variant="primary")
 
         with gr.Column():
-            output_image = gr.Image(label="Halftone Result", type="pil")
+            output_image = gr.Image(label="Result", type="pil")
             status_text = gr.Textbox(label="Status", interactive=False)
 
     generate_btn.click(
