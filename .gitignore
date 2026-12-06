@@ -1,0 +1,23 @@
+# MyCoding Repository .gitignore 
+# Virtual Environments  
+focus_env/  
+.venv/
+.venv-1/
+newvenv2026/
+depthflow_env/
+venv/
+env/
+venvmycoding313/
+venvMyCoding/
+
+# Python Cache  
+__pycache__/  
+*.pyc  
+*.pyo  
+*.pyd
+
+# Large Data Files  
+machine_learning/data/  
+*.tar.gz  
+*.zip  
+*.dll
