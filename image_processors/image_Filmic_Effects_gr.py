@@ -752,11 +752,11 @@ with gr.Blocks(theme=gr.themes.Soft(), title="Filmic Effects Processor", css=COM
     
     with gr.Row():
         with gr.Column(scale=1):
-            input_image = gr.Image(label="Input Image", type="pil", format="png", height=430)
+            input_image = gr.Image(label="Input Image", type="pil", format="png", height=1400)
             process_btn = gr.Button("Process Image", variant="primary")
         
         with gr.Column(scale=1):
-            output_image = gr.Image(label="Processed Image", type="pil", format="png", height=430)
+            output_image = gr.Image(label="Processed Image", type="pil", format="png", height=1400)
             info_text = gr.Textbox(label="Info", interactive=False)
 
     with gr.Row(elem_id="effect-controls"):

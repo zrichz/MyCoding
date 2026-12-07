@@ -9,6 +9,17 @@ import random
 import tempfile
 from pathlib import Path
 
+# Suppress Starlette deprecation warnings for Gradio routes, which are triggered by deprecated HTTP status codes
+import warnings
+from starlette.exceptions import StarletteDeprecationWarning
+
+warnings.filterwarnings(
+    "ignore",
+    message=r"'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated\.",
+    category=StarletteDeprecationWarning,
+    module=r"gradio\.routes",
+)
+
 import gradio as gr
 from PIL import Image, ImageOps
 
@@ -23,16 +34,22 @@ HEAD = """
 <style>
 #click_box { display: none !important; }
 .jg-board { display: grid; user-select: none; background: #111; margin: 0 auto; }
+.jg-slot { position: relative; }
+.jg-travel { z-index: 4; animation: jg-travel 0.25s linear; }
+.jg-moving { animation: jg-block-clicks 0.25s; }
 .jg-cell { box-sizing: border-box; cursor: pointer; position: relative;
-           box-shadow: inset 0 0 0 1px rgba(0,0,0,0.55); }
+           width: 100%; height: 100%; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.55); }
 .jg-cell.jg-ok { box-shadow: none; }
 .jg-pick .jg-cell { cursor: crosshair; }
 .jg-cell:hover { outline: 3px solid #4da3ff; outline-offset: -3px; z-index: 2; }
 .jg-pick .jg-cell:hover { outline: 4px solid #ff9f1a; outline-offset: -4px; }
 .jg-sel { outline: 5px solid #ffd400 !important; outline-offset: -5px; z-index: 3;
           animation: jg-pulse 0.9s ease-in-out infinite; }
-.jg-new { animation: jg-flash 0.4s ease-out 1; z-index: 4; }
-.jg-moved { animation: jg-moved 0.5s ease-out 1; }
+.jg-new { animation: jg-flash 0.4s ease-out 0.25s 1; z-index: 4; }
+.jg-moved { animation: jg-moved 0.5s ease-out 0.25s 1; }
+@keyframes jg-travel { from { transform: translate(var(--jg-dx), var(--jg-dy)); }
+                       to { transform: translate(0, 0); } }
+@keyframes jg-block-clicks { from, to { pointer-events: none; } }
 @keyframes jg-pulse { 0%,100% { filter: brightness(1.0); } 50% { filter: brightness(1.5); } }
 @keyframes jg-flash {
   0% { box-shadow: inset 0 0 0 40px rgba(0,255,0,0.9); transform: scale(1.25); }
@@ -90,6 +107,13 @@ def render_board(state):
     cells = []
     for slot, piece in enumerate(perm):
         px, py = (piece % grid) * pw, (piece // grid) * ph
+        slot_cls, slot_style = "jg-slot", ""
+        if slot in moved:
+            origin = next(other for other in moved if other != slot)
+            dx = (origin % grid - slot % grid) * pw
+            dy = (origin // grid - slot // grid) * ph
+            slot_cls += " jg-travel"
+            slot_style = f"--jg-dx:{dx}px;--jg-dy:{dy}px;"
         cls = ["jg-cell"]
         style = ""
         if piece == slot:
@@ -109,11 +133,12 @@ def render_board(state):
         elif slot in moved:
             cls.append("jg-moved")
         cells.append(
+            f'<div class="{slot_cls}" style="{slot_style}">'
             f'<div class="{" ".join(cls)}" onclick="jigsawClick({slot})" '
             f'style="{style}background-image:url(\'{state["url"]}\');'
-            f'background-size:{w}px {h}px;background-position:-{px}px -{py}px;"></div>'
+            f'background-size:{w}px {h}px;background-position:-{px}px -{py}px;"></div></div>'
         )
-    mode = "jg-pick" if sel is not None else ""
+    mode = "jg-pick" if sel is not None else "jg-moving" if moved else ""
     return (
         f'<div class="jg-board {mode}" style="width:{w}px;height:{h}px;'
         f'grid-template-columns:repeat({grid},{pw}px);grid-template-rows:repeat({grid},{ph}px);">'
