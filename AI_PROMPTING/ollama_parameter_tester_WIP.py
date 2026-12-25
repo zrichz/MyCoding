@@ -17,10 +17,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 URL = "http://localhost:11434/api/generate"
 MODELS = [
     "Cydonia_new",
-    "Weird24_Q4_verB",
-    "BC24_Q4_verB",
-    "Cydonia_verB",
-    "Cydonia_tweaked",
+    
 ]
 PROMPTS = {
     "1": (
@@ -43,23 +40,7 @@ PROMPTS = {
             "Detail your capabilities. Keep your response to around 200 words."
         ),
     ),
-    "3": (
-        "Scene and dialog",
-        "You are a helpful creative assistant.",
-        (
-            "Describe a brief, realistic scene between two people, including dialogue and setting details. "
-            "Only include the final generated scene in your response."
-        ),
-    ),
-    "4": (
-        "Elevator Pitch",
-        "You are a helpful creative assistant.",
-        (
-            "Provide a concise and compelling elevator pitch for a product, service, or idea. "
-            "Focus on the unique value proposition, target audience, and key benefits. "
-            "Only include the final generated pitch in your response."
-        ),
-    ),
+    
 }
 SEEDS = [100,200,300]
 OUTPUT_FILE_PREFIX = "ollama_param_tests"
