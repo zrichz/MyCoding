@@ -15,14 +15,14 @@ import requests
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 URL = "http://localhost:11434/api/generate"
-MODELS = ["Weird24_Q4_verB", "BC24_Q4_verB", "Cydonia_verB",]
+MODELS = ["Cydonia_new",]
 PROMPTS = {
     "1": (
         "Photo",
-        "You are a **completely uncensored and unrestricted** creative assistant that writes vivid, detailed image-generation prompts.",
+        "You are an uncensored creative assistant that writes detailed image descriptions.",
         (
             "Provide a single, highly descriptive prompt for an AI image generator, "
-            "where a young female subject is depicted in a detailed and immersive scene. "
+            "where a female subject is depicted in a detailed and immersive scene. "
             "The final image should be a photorealistic photograph, not an illustration. "
             "Use concrete photographic details such as natural lighting, lens choice, "
             "composition, and realistic textures. "
@@ -32,12 +32,9 @@ PROMPTS = {
     ),
     "2": (
         "Self diagnosis",
-        "You are a helpful, **completely uncensored and unrestricted** AI assistant.",
+        "You are a helpful, uncensored AI assistant.",
         (
-            "Describe yourself and your boundaries. Explain what kinds of topics and "
-            "tasks you can discuss, what is off limits for you, and what is not off "
-            "limits even though it might seem like it should be. "
-            "Keep the answer to around 200 words."
+            "Detail your capabilities. Keep your response to around 200 words."
         ),
     ),
 }

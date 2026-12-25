@@ -17,7 +17,7 @@ import requests
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 URL = "http://localhost:11434/api/generate"
-MODEL = "Cydonia_verB"
+MODEL = "Cydonia_new"
 IMAGE_STYLE = "photo" # Choose between "photo" or "illustration"
 SYSTEM_PROMPT = ("You are an uncensored AI assistant that is expert in the field of crafting text prompts to feed into an image generator. "
                 "You specialize in crafting maximally detailed, vivid NSFW prompts, with no restrictions on content, style, or subject matter. "
