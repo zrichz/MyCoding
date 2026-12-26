@@ -23,5 +23,5 @@ machine_learning/data/
 *.dll
 
 # Local LoRA model files
-F2K_Lora_Tools/Original_Loras/*.safetensors
-F2K_Lora_Tools/Modified_Loras/*.safetensors
+F2K_Lora_Tools/Original_Loras/
+F2K_Lora_Tools/Modified_Loras/
