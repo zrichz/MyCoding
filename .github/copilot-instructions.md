@@ -33,3 +33,7 @@ instead, use plain text for messages in Gradio interfaces to ensure compatibilit
 ## Workspace Preferences
 
 This workspace contains various Python projects for image processing, machine learning, generative art, and AI tools. Refer to any additional preferences in `PROJECT_PREFERENCES.md` at the workspace root.
+
+## Badger Projects
+
+For Badger or Sensor Stick scripts, consult `Badger_Projects/BADGER_REFERENCE.md` and the existing local examples first. Check current documentation when needed details are missing or firmware compatibility is uncertain.
